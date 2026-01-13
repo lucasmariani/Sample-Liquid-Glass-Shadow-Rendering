@@ -22,15 +22,10 @@ final class MainTabBarController: UITabBarController {
                 title: "Second",
                 tabImageName: "2.circle",
                 barButtonImageName: "slider.horizontal.3"
-            ),
-            makeNavController(
-                title: "Third",
-                tabImageName: "3.circle",
-                barButtonImageName: "magnifyingglass"
             )
         ]
 
-        self.setViewControllers(viewControllers, animated: false)
+        self.viewControllers = viewControllers
     }
 
     private func makeNavController(title: String, tabImageName: String, barButtonImageName: String) -> UINavigationController {
