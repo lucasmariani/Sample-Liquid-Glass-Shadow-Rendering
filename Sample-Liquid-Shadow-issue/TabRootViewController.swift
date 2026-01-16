@@ -10,7 +10,7 @@ import UIKit
 final class TabRootViewController: UIViewController {
 
     private let barButtonSystemName: String
-    
+    private weak var blurEffectView: UIVisualEffectView?
 
     init(title: String, barButtonSystemName: String) {
         self.barButtonSystemName = barButtonSystemName
@@ -23,34 +23,29 @@ final class TabRootViewController: UIViewController {
         view.backgroundColor = .systemBackground
 
         setupRightBarButton()
-        setupCustomGlassEffectView()
+        setupCustomBlurEffectView()
     }
 
     private func setupRightBarButton() {
-        // Setting Native UIBarButtonItem on right side bar button.
-        let button = UIBarButtonItem(image: UIImage(systemName: self.barButtonSystemName))
+        let button = UIBarButtonItem(image: UIImage(systemName: barButtonSystemName))
         navigationItem.setRightBarButton(button, animated: true)
     }
 
-    private func setupCustomGlassEffectView() {
-        // Configure Glass Effect
-        let effect = UIGlassEffect(style: .regular)
-        effect.tintColor = UIColor(named: "Bone") // Almost white to make the shadow glitch easier to visualize.
-        effect.isInteractive = true
+    private func setupCustomBlurEffectView() {
+        let effect = UIBlurEffect(style: .systemMaterial)
+        let blurView = UIVisualEffectView(effect: effect)
+        blurView.translatesAutoresizingMaskIntoConstraints = false
 
-        // Visual Effect View configured with Glass Effect
-        let glassEffectView = UIVisualEffectView(effect: effect)
-        glassEffectView.translatesAutoresizingMaskIntoConstraints = false
-
-        // Add Custom Glass Effect View
-        view.addSubview(glassEffectView)
+        view.addSubview(blurView)
 
         NSLayoutConstraint.activate([
-            glassEffectView.contentView.widthAnchor.constraint(equalToConstant: 250),
-            glassEffectView.contentView.heightAnchor.constraint(equalToConstant: 250),
-            glassEffectView.contentView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            glassEffectView.contentView.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            blurView.widthAnchor.constraint(equalToConstant: 250),
+            blurView.heightAnchor.constraint(equalToConstant: 250),
+            blurView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            blurView.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
+
+        self.blurEffectView = blurView
     }
 
     @available(*, unavailable)
