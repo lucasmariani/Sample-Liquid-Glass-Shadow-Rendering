@@ -6,11 +6,11 @@
 //
 
 import UIKit
+import SwiftUI
 
 final class TabRootViewController: UIViewController {
 
     private let barButtonSystemName: String
-    
 
     init(title: String, barButtonSystemName: String) {
         self.barButtonSystemName = barButtonSystemName
@@ -23,33 +23,31 @@ final class TabRootViewController: UIViewController {
         view.backgroundColor = .systemBackground
 
         setupRightBarButton()
-        setupCustomGlassEffectView()
+        setupGlassEffectContainer()
     }
 
     private func setupRightBarButton() {
-        // Setting Native UIBarButtonItem on right side bar button.
         let button = UIBarButtonItem(image: UIImage(systemName: self.barButtonSystemName))
         navigationItem.setRightBarButton(button, animated: true)
     }
 
-    private func setupCustomGlassEffectView() {
-        // Configure Glass Effect
-        let effect = UIGlassEffect(style: .regular)
-        effect.tintColor = UIColor(named: "Bone") // Almost white to make the shadow glitch easier to visualize.
-        effect.isInteractive = true
-
-        // Visual Effect View configured with Glass Effect
-        let glassEffectView = UIVisualEffectView(effect: effect)
-        glassEffectView.translatesAutoresizingMaskIntoConstraints = false
-
-        // Add Custom Glass Effect View
-        view.addSubview(glassEffectView)
-
+    private func setupGlassEffectContainer() {
+        let boneColor = Color("Bone")
+        let glassContentView = GlassEffectContainerView(tintColor: boneColor, width: 250, height: 250)
+    
+        let hostingController = UIHostingController(rootView: glassContentView)
+        hostingController.view.backgroundColor = .clear
+        hostingController.view.translatesAutoresizingMaskIntoConstraints = false
+        
+        addChild(hostingController)
+        view.addSubview(hostingController.view)
+        hostingController.didMove(toParent: self)
+        
         NSLayoutConstraint.activate([
-            glassEffectView.contentView.widthAnchor.constraint(equalToConstant: 250),
-            glassEffectView.contentView.heightAnchor.constraint(equalToConstant: 250),
-            glassEffectView.contentView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            glassEffectView.contentView.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            hostingController.view.widthAnchor.constraint(equalToConstant: 250),
+            hostingController.view.heightAnchor.constraint(equalToConstant: 250),
+            hostingController.view.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            hostingController.view.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
     }
 
