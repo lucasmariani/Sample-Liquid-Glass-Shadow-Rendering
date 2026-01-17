@@ -6,11 +6,11 @@
 //
 
 import UIKit
+import SwiftUI
 
 final class TabRootViewController: UIViewController {
 
     private let barButtonSystemName: String
-    private weak var blurEffectView: UIVisualEffectView?
 
     init(title: String, barButtonSystemName: String) {
         self.barButtonSystemName = barButtonSystemName
@@ -23,29 +23,32 @@ final class TabRootViewController: UIViewController {
         view.backgroundColor = .systemBackground
 
         setupRightBarButton()
-        setupCustomBlurEffectView()
+        setupGlassEffectContainer()
     }
 
     private func setupRightBarButton() {
-        let button = UIBarButtonItem(image: UIImage(systemName: barButtonSystemName))
+        let button = UIBarButtonItem(image: UIImage(systemName: self.barButtonSystemName))
         navigationItem.setRightBarButton(button, animated: true)
     }
 
-    private func setupCustomBlurEffectView() {
-        let effect = UIBlurEffect(style: .systemMaterial)
-        let blurView = UIVisualEffectView(effect: effect)
-        blurView.translatesAutoresizingMaskIntoConstraints = false
-
-        view.addSubview(blurView)
-
+    private func setupGlassEffectContainer() {
+        let boneColor = Color("Bone")
+        let glassContentView = GlassEffectContainerView(tintColor: boneColor, width: 250, height: 250)
+    
+        let hostingController = UIHostingController(rootView: glassContentView)
+        hostingController.view.backgroundColor = .clear
+        hostingController.view.translatesAutoresizingMaskIntoConstraints = false
+        
+        addChild(hostingController)
+        view.addSubview(hostingController.view)
+        hostingController.didMove(toParent: self)
+        
         NSLayoutConstraint.activate([
-            blurView.widthAnchor.constraint(equalToConstant: 250),
-            blurView.heightAnchor.constraint(equalToConstant: 250),
-            blurView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            blurView.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            hostingController.view.widthAnchor.constraint(equalToConstant: 250),
+            hostingController.view.heightAnchor.constraint(equalToConstant: 250),
+            hostingController.view.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            hostingController.view.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
-
-        self.blurEffectView = blurView
     }
 
     @available(*, unavailable)
